@@ -1,9 +1,13 @@
+//i=x j=y
 public class Grid {
 
     Card[][] grid;
-
+    Coordinates coordinate1;
+    Coordinates coordinate2;
     Grid(int height, int width) {
-        
+        coordinate1 = new Coordinates(-1, -1);
+        coordinate2 = new Coordinates(-1, -1);
+
         if (height <= 0 || width <= 0 || height * width > Constants.MAX_NR_CELLS || height * width % 2 != 0) {
             height = 13;
             width = 13;
@@ -39,6 +43,7 @@ public class Grid {
     }
 
 
+
     void print() {
         // Print indices for columns
         System.out.print("    "); // initial space for row indices
@@ -60,10 +65,11 @@ public class Grid {
             System.out.printf(" %2d |", i);
 
             for (int j = 0; j < grid[i].length; j++) {
-                if (grid[i][j] != null) {
-                    System.out.print(" " + grid[i][j].print() + " ");
-                } else {
-                    System.out.print("   ");
+                if (grid[i][j].getSymbol()== ' '||(i==coordinate1.getX()&&j==coordinate1.getY())|| i==coordinate2.getX()&&j==coordinate2.getY()) {
+                    grid[i][j].print();
+                }
+                 else {
+                    System.out.print(" ! ");
                 }
                 System.out.print("|");
             }
@@ -77,4 +83,18 @@ public class Grid {
         }
         System.out.println();
     }
+
+    
+
+
+
+
+
+    
+    
+
+    public char getGrid(int x, int y) {
+        return grid[x][y].getSymbol();
+    }
+
 }
