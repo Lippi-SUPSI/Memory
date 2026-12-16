@@ -3,22 +3,41 @@ public class Grid {
     Card[][] grid;
 
     Grid(int height, int width) {
-        /*
-         * Printable unicode characters are 95.
-         * We use:
-         * - the space (decimal 32) to indicate empty cell,
-         * - '!' (decimal 33) the back of a card.
-         * This leaves 93 characters available.
-         * As each character is used for two cards, we have 186 possible cards.
-         * Sqrt(186) = 13.64, so maximum square grid is 13 x 13.
-         */
+        
         if (height <= 0 || width <= 0 || height * width > Constants.MAX_NR_CELLS || height * width % 2 != 0) {
             height = 13;
             width = 13;
         }
 
-        // TO BE COMPLETED
+        grid = new Card[height][width];
+        
+        char character = 34;
+        int counter = 0;
+        for(int i = 0; i < height; i++){
+            for(int j = 0; j < width; j++){
+                grid[i][j] = new Card(character);
+                counter++;
+                if(counter%2==0){
+                    character++;
+                }
+            }
+
+        }
+
+        for(int i = 0; i < height; i++){
+            for(int j = 0; j < width; j++){
+                int coordinateHeight = (int) (Math.random() * height);
+                int coordinateWidth = (int) (Math.random() * width);
+                //(int) (Math.random() * limite);
+                Card x = new Card(grid[i][j]);
+                grid[i][j] = new Card(grid[coordinateHeight][coordinateWidth]);
+                grid[coordinateHeight][coordinateWidth] = new Card(x);
+                
+            }
+
+        }
     }
+
 
     void print() {
         // Print indices for columns
@@ -42,7 +61,7 @@ public class Grid {
 
             for (int j = 0; j < grid[i].length; j++) {
                 if (grid[i][j] != null) {
-                    grid[i][j].print();
+                    System.out.print(" " + grid[i][j].print() + " ");
                 } else {
                     System.out.print("   ");
                 }
