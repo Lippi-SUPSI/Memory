@@ -5,9 +5,25 @@ public class Coordinates {
         this.x = x;
         this.y = y;
     }
+    Coordinates(Coordinates copy)
+    {
+        this.y=copy.y;
+        this.x=copy.x;
 
-    void resetCoordinates(){
-        x = -1;
-        y = -1;
+
     }
+    public int getX() {
+        return x;
+    }
+    public int getY() {
+        return y;
+    }
+    public boolean sameControl(Coordinates check)
+    {
+
+        return (check.getX()==this.x)&&(check.getY()==this.y);
+
+    }
+
+    
 }

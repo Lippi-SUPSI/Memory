@@ -7,6 +7,11 @@ public class Player {
         this.points = 0;
         this.name = name;
     }
+    Player(Player copy)
+    {
+        this.name=copy.getName();
+        this.points=copy.getPoints();
+    }
 
     public int getPoints() {
         return points;
@@ -16,8 +21,12 @@ public class Player {
         return name;
     }
 
-    void addPoint(){
-        points++;
+    void addPoints(int morePoints){
+        points=points+morePoints;
     }
-    
+    @Override
+    public String toString() {
+
+        return "il giocatore "+ this.name+" ha "+ this.points+" punti!";
+    }
 }

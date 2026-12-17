@@ -3,10 +3,7 @@ public class Grid {
 
     Card[][] grid;
     Coordinates coordinate1;
-    Coordinates coordinate2;
     Grid(int height, int width) {
-        coordinate1 = new Coordinates(-1, -1);
-        coordinate2 = new Coordinates(-1, -1);
 
         if (height <= 0 || width <= 0 || height * width > Constants.MAX_NR_CELLS || height * width % 2 != 0) {
             height = 13;
@@ -42,9 +39,46 @@ public class Grid {
         }
     }
 
+    //coordinate ha un simbolo dentro, la coordinata data è nella griglia
+    public int insert(Coordinates choosen)
+    {
+        if(isEmptyCoord(choosen))
+            return 1;
+        if(coordinate1==null)
+        {
+            coordinate1=new Coordinates(choosen);
+            return 0;
+        }
+        else
+        {
+            if(coordinate1.sameControl(choosen))
+                
+               return 2;
+            
+            if(grid[choosen.getX()][choosen.getY()].coupleFound(grid[coordinate1.getX()][coordinate1.getY()]))
+            {   
+                grid[choosen.getX()][choosen.getY()].setSymbol(' ');
+                grid[coordinate1.getX()][coordinate1.getY()].setSymbol(' ');
+                return 4;
+            }
+            else 
+                
+                return 3;
+        }
+    }
+    public boolean isEmptyCoord(Coordinates chosen)
+    {
+        if(grid[chosen.getX()][chosen.getY()].getSymbol()==' ')
+        {
+            return false;
+        }
+        return true;
+    }
+    
+    
 
 
-    void print() {
+    void print(int x, int y) {
         // Print indices for columns
         System.out.print("    "); // initial space for row indices
         for (int i = 0; i < grid[0].length; i++) {
@@ -65,7 +99,7 @@ public class Grid {
             System.out.printf(" %2d |", i);
 
             for (int j = 0; j < grid[i].length; j++) {
-                if (grid[i][j].getSymbol()== ' '||(i==coordinate1.getX()&&j==coordinate1.getY())|| i==coordinate2.getX()&&j==coordinate2.getY()) {
+                if (grid[i][j].getSymbol()== ' '||(i==coordinate1.getX()&&j==coordinate1.getY())|| i==x&&j==y) {
                     grid[i][j].print();
                 }
                  else {
@@ -84,17 +118,32 @@ public class Grid {
         System.out.println();
     }
 
+
+
+
+    void resetCoord()
+    {
+        coordinate1=null;
+
+    }
     
-
-
-
-
-
-    
-    
-
+    //getter per restituire la griglia intera
     public char getGrid(int x, int y) {
         return grid[x][y].getSymbol();
+    }
+
+    public int getNumberCells()
+    {
+
+        return grid.length*grid[1].length;
+    }
+    public int getHeight()
+    {
+        return grid.length;
+    }
+    public int getWidth()
+    {
+        return grid[0].length;
     }
 
 }
