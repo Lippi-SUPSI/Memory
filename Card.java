@@ -25,7 +25,7 @@ public class Card {
     }
 
     void print(){
-        System.out.println(" " + this.symbol + " ");
+        System.out.print(" " + this.symbol + " ");
     }
     
 

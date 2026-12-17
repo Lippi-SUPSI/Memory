@@ -47,13 +47,15 @@ public class Grid {
         if(coordinate1==null)
         {
             coordinate1=new Coordinates(choosen);
+            print(-1, -1);
             return 0;
         }
         else
         {
-            if(coordinate1.sameControl(choosen))
-                
-               return 2;
+            if(coordinate1.sameControl(choosen)){
+                return 2;
+            }
+            print(choosen.getX(), choosen.getY());
             
             if(grid[choosen.getX()][choosen.getY()].coupleFound(grid[coordinate1.getX()][coordinate1.getY()]))
             {   
@@ -61,18 +63,19 @@ public class Grid {
                 grid[coordinate1.getX()][coordinate1.getY()].setSymbol(' ');
                 return 4;
             }
-            else 
-                
+            else{
                 return 3;
+            } 
+                
         }
     }
     public boolean isEmptyCoord(Coordinates chosen)
     {
         if(grid[chosen.getX()][chosen.getY()].getSymbol()==' ')
         {
-            return false;
+            return true;
         }
-        return true;
+        return false;
     }
     
     
@@ -99,10 +102,11 @@ public class Grid {
             System.out.printf(" %2d |", i);
 
             for (int j = 0; j < grid[i].length; j++) {
-                if (grid[i][j].getSymbol()== ' '||(i==coordinate1.getX()&&j==coordinate1.getY())|| i==x&&j==y) {
+                if (grid[i][j].getSymbol() == ' ' ||
+                (coordinate1 != null && i == coordinate1.getX() && j == coordinate1.getY()) || (i == x && j == y)){
                     grid[i][j].print();
                 }
-                 else {
+                else {
                     System.out.print(" ! ");
                 }
                 System.out.print("|");
@@ -135,7 +139,7 @@ public class Grid {
     public int getNumberCells()
     {
 
-        return grid.length*grid[1].length;
+        return grid.length*grid[0].length;
     }
     public int getHeight()
     {

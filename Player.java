@@ -24,9 +24,9 @@ public class Player {
     void addPoints(int morePoints){
         points=points+morePoints;
     }
-    @Override
+    
     public String toString() {
 
-        return "il giocatore "+ this.name+" ha "+ this.points+" punti!";
+        return this.name+" with "+ this.points+" points!";
     }
 }
