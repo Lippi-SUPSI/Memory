@@ -25,7 +25,7 @@ public class Game {
 
                 case 2:
                     System.out.println("--------------------------");
-                    System.out.println("Same cell chosen!!");
+                    System.out.println("Same cell choosen!!");
                     System.out.println("--------------------------");
                     break;
                     

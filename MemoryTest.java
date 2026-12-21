@@ -8,6 +8,9 @@ public class MemoryTest {
         //personalizzazione 1: Classifica completa ordinata 
         //personalizzazione 2: se due giocatori pareggiano prendono la stessa posizione in classifica
         
+        System.out.println("-----------------------------------------------------");
+        System.out.println("Welcome to The Memory Game, made by Livio and Lorenzo");
+        System.out.println("-----------------------------------------------------");
         System.out.println("Enter the number of players");
         ConsoleInteractionUtils util = new ConsoleInteractionUtils();
 
