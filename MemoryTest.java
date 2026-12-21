@@ -26,5 +26,6 @@ public class MemoryTest {
         game.playGame(players);
         game.printLeaderboard(players);
         util.closeScanner();
+        //ciao
     }
 }

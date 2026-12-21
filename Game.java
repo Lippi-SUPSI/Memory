@@ -7,13 +7,20 @@ public class Game {
         grid = new Grid(dimensions[0], dimensions[1]);
         this.util = util;
     }
-    public int turn(int numberPairs)
+    public int[] turn(int numberPairs)
     {
         int coupleFound=0;
         boolean turnNotEnded=true;
+        int bonus;
+        int points=0;
+        System.out.println("normal play:1, bonus play:2");
+            bonus=util.readIntegerInRange(1,2);
+
         while(turnNotEnded && coupleFound < numberPairs)
         {
-            switch (grid.insert(util.getCoordinate(grid.getHeight(),grid.getWidth()))){
+            
+
+            switch (grid.insert(util.getCoordinate(grid.getHeight(),grid.getWidth()),bonus)){//bonus
                 case 0:
                     break;
                 
@@ -34,7 +41,8 @@ public class Game {
                     System.out.println("The cards are not the same!");
                     System.out.println("--------------------------");
                     grid.resetCoord();
-                    grid.print(-1, -1);
+                    if(bonus==1)
+                        grid.print(-1, -1);
                     turnNotEnded = false;
                     break;
 
@@ -43,9 +51,17 @@ public class Game {
                     System.out.println("--------------------------");
                     System.out.println("Pair found");
                     System.out.println("--------------------------");
+                    if(bonus==2){
+                        points++;
+                        System.out.println("correct! +2points");
+                    }else
+                        System.out.println("correct! +1point");
+                    points++;
                     coupleFound++;
                     grid.resetCoord();
                     grid.print(-1, -1);
+                    System.out.println("normal play:1, bonus play:2");
+                    bonus=util.readIntegerInRange(1,2);
                     break;
 
             }
@@ -53,14 +69,14 @@ public class Game {
 
         }
       
-        return coupleFound;
+        return new int[]{points,coupleFound};
 
     }
     public int totPairs()
     {
         return grid.getNumberCells()/2;
     }
-
+    
     public void playGame(Player[] players) {
         grid.print(-1, -1);
 
@@ -71,9 +87,16 @@ public class Game {
 
                 System.out.println("It's " + players[i].getName() + "'s turn");
 
-                int points = turn(totPairs);
-                totPairs -= points;
-                players[i].addPoints(points);
+                
+                //int[] points = turn(totPairs,util.readIntegerInRange(1,2));
+
+                
+                int[] points = turn(totPairs);
+
+                
+                totPairs -= points[1];
+                
+                players[i].addPoints(points[0]);
             }
         }
     }
