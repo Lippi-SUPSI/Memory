@@ -40,14 +40,15 @@ public class Grid {
     }
 
     //coordinate ha un simbolo dentro, la coordinata data è nella griglia
-    public int insert(Coordinates choosen)
+    public int insert(Coordinates choosen,int bonus)//
     {
         if(isEmptyCoord(choosen))
             return 1;
         if(coordinate1==null)
         {
             coordinate1=new Coordinates(choosen);
-            print(-1, -1);
+            if(bonus==1)
+                print(-1, -1);
             return 0;
         }
         else
@@ -55,7 +56,8 @@ public class Grid {
             if(coordinate1.sameControl(choosen)){
                 return 2;
             }
-            print(choosen.getX(), choosen.getY());
+            if(bonus==1)
+                print(choosen.getX(), choosen.getY());
             
             if(grid[choosen.getX()][choosen.getY()].coupleFound(grid[coordinate1.getX()][coordinate1.getY()]))
             {   
