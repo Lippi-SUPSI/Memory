@@ -7,7 +7,9 @@ public class MemoryTest {
     public static void main(String[] args) {
         //personalizzazione 1: Classifica completa ordinata 
         //personalizzazione 2: se due giocatori pareggiano prendono la stessa posizione in classifica
-        
+        //personalizzazione 3: Si puo scegliere di fare un turno bonus, dove non si vedono le carte scelte, se si indovina si prendono 2 punti al posto di 1
+        //personalizzazione 4: quando manca solo una coppia viene assegnato automaticamente un punto alla persona che indovina la penultima coppia (visto che mancano due carte sulla griglia quindi sono abbastanza semplici da trovare ;))
+
         System.out.println("-----------------------------------------------------");
         System.out.println("Welcome to The Memory Game, made by Livio and Lorenzo");
         System.out.println("-----------------------------------------------------");
@@ -26,6 +28,5 @@ public class MemoryTest {
         game.playGame(players);
         game.printLeaderboard(players);
         util.closeScanner();
-        //ciao
     }
 }

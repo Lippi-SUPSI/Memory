@@ -14,13 +14,13 @@ public class Game {
         int bonus;
         int points=0;
         System.out.println("normal play:1, bonus play:2");
-            bonus=util.readIntegerInRange(1,2);
+        bonus=util.readIntegerInRange(1,2);
 
         while(turnNotEnded && coupleFound < numberPairs)
         {
             
 
-            switch (grid.insert(util.getCoordinate(grid.getHeight(),grid.getWidth()),bonus)){//bonus
+            switch (grid.insert(util.getCoordinate(grid.getHeight(),grid.getWidth()),bonus)){
                 case 0:
                     break;
                 
@@ -60,13 +60,21 @@ public class Game {
                     coupleFound++;
                     grid.resetCoord();
                     grid.print(-1, -1);
-                    System.out.println("normal play:1, bonus play:2");
-                    bonus=util.readIntegerInRange(1,2);
+                    if (numberPairs - coupleFound == 1) {
+                        grid.removeLastPair();
+                        points++;
+                        coupleFound++;
+                        System.out.println("last pair, automatic point! +1 point");
+                        grid.print(-1, -1);
+                    }
+
+                    if (coupleFound < numberPairs) {
+                        System.out.println("normal play:1, bonus play:2");
+                        bonus = util.readIntegerInRange(1, 2);
+                    }
+                    
                     break;
-
             }
-
-
         }
       
         return new int[]{points,coupleFound};
@@ -86,16 +94,8 @@ public class Game {
             for (int i = 0; i < players.length && totPairs > 0; i++) {
 
                 System.out.println("It's " + players[i].getName() + "'s turn");
-
-                
-                //int[] points = turn(totPairs,util.readIntegerInRange(1,2));
-
-                
                 int[] points = turn(totPairs);
-
-                
                 totPairs -= points[1];
-                
                 players[i].addPoints(points[0]);
             }
         }
@@ -105,9 +105,7 @@ public class Game {
 
         for (int i = 0; i < players.length; i++) {
             for (int j = i + 1; j < players.length; j++) {
-
                 if (players[i].getPoints() < players[j].getPoints()) {
-
                     Player playerCopy = new Player(players[i]);
                     players[i] = new Player(players[j]);
                     players[j] = new Player(playerCopy);

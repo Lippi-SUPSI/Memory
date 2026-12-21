@@ -29,7 +29,6 @@ public class Grid {
             for(int j = 0; j < width; j++){
                 int coordinateHeight = (int) (Math.random() * height);
                 int coordinateWidth = (int) (Math.random() * width);
-                //(int) (Math.random() * limite);
                 Card x = new Card(grid[i][j]);
                 grid[i][j] = new Card(grid[coordinateHeight][coordinateWidth]);
                 grid[coordinateHeight][coordinateWidth] = new Card(x);
@@ -39,8 +38,7 @@ public class Grid {
         }
     }
 
-    //coordinate ha un simbolo dentro, la coordinata data è nella griglia
-    public int insert(Coordinates choosen,int bonus)//
+    public int insert(Coordinates choosen,int bonus)
     {
         if(isEmptyCoord(choosen))
             return 1;
@@ -124,19 +122,21 @@ public class Grid {
         System.out.println();
     }
 
-
-
-
     void resetCoord()
     {
         coordinate1=null;
+    }
 
+    public void removeLastPair() {
+        for (int i = 0; i < grid.length; i++) {
+            for (int j = 0; j < grid[i].length; j++) {
+                if (grid[i][j].getSymbol() != ' ') {
+                    grid[i][j].setSymbol(' ');
+                }
+            }
+        }
     }
     
-    //getter per restituire la griglia intera
-    public char getGrid(int x, int y) {
-        return grid[x][y].getSymbol();
-    }
 
     public int getNumberCells()
     {
